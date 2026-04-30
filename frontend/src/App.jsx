@@ -20,29 +20,38 @@ function App() {
 function HomePage() {
   const navigate = useNavigate();
   
+  const goToAdmin = () => {
+    navigate('/admin');
+  };
+  
   return (
     <div className="user-container">
       <div className="user-card">
         <h1>🎰 幸运轮</h1>
         <p className="subtitle">现场抽奖系统</p>
-        <div className="grid grid-2" style={{ marginTop: '30px' }}>
-          <Link to="/admin" style={{ textDecoration: 'none' }}>
-            <div className="card" style={{ textAlign: 'center', cursor: 'pointer', padding: '30px' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '10px' }}>⚙️</div>
-              <h3>主办方后台</h3>
-              <p style={{ color: '#666', fontSize: '0.9rem' }}>创建活动、管理奖品</p>
-            </div>
-          </Link>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div className="card" style={{ textAlign: 'center', padding: '20px' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '10px' }}>📱</div>
-              <h4>用户参与</h4>
-              <p style={{ color: '#666', fontSize: '0.85rem' }}>扫描活动二维码参与</p>
-            </div>
-            <div className="card" style={{ textAlign: 'center', padding: '20px' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '10px' }}>🖥️</div>
-              <h4>大屏抽奖</h4>
-              <p style={{ color: '#666', fontSize: '0.85rem' }}>活动创建后从后台进入</p>
+        
+        <div style={{ marginTop: '40px' }}>
+          <button 
+            className="btn btn-primary btn-xl" 
+            onClick={goToAdmin}
+            style={{ width: '100%', marginBottom: '30px' }}
+          >
+            ⚙️ 进入主办方后台
+          </button>
+          
+          <div style={{ borderTop: '1px solid #eee', paddingTop: '20px' }}>
+            <p style={{ color: '#999', marginBottom: '15px', fontSize: '0.9rem' }}>其他入口说明：</p>
+            <div style={{ display: 'flex', gap: '15px' }}>
+              <div className="card" style={{ flex: 1, textAlign: 'center', padding: '15px', cursor: 'default' }}>
+                <div style={{ fontSize: '1.5rem', marginBottom: '5px' }}>📱</div>
+                <h4 style={{ fontSize: '0.95rem', marginBottom: '5px' }}>用户参与</h4>
+                <p style={{ color: '#999', fontSize: '0.8rem' }}>活动创建后扫描二维码</p>
+              </div>
+              <div className="card" style={{ flex: 1, textAlign: 'center', padding: '15px', cursor: 'default' }}>
+                <div style={{ fontSize: '1.5rem', marginBottom: '5px' }}>🖥️</div>
+                <h4 style={{ fontSize: '0.95rem', marginBottom: '5px' }}>大屏抽奖</h4>
+                <p style={{ color: '#999', fontSize: '0.8rem' }}>从后台活动列表进入</p>
+              </div>
             </div>
           </div>
         </div>
