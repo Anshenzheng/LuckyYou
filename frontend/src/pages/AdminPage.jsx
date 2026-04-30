@@ -24,12 +24,19 @@ function AdminPage() {
     loadActivities();
   }, []);
 
+  useEffect(() => {
+    if (activeTab === 'winners') {
+      loadAllWinners();
+    }
+  }, [activeTab]);
+
   const loadActivities = async () => {
     try {
       const res = await activityApi.getAll();
       setActivities(res.data);
     } catch (error) {
       console.error('加载活动失败:', error);
+      showMessage('error', '无法连接到服务器，请确认后端服务已启动');
     } finally {
       setLoading(false);
     }
@@ -341,10 +348,6 @@ function AdminPage() {
   );
 
   const renderWinnersTab = () => {
-    if (allWinners.length === 0 && activeTab === 'winners') {
-      loadAllWinners();
-    }
-    
     return (
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -390,21 +393,19 @@ function AdminPage() {
       <div className="admin-header">
         <h1>🎰 幸运轮 - 后台管理</h1>
         <nav className="admin-nav">
-          <Link 
-            to="#" 
-            className={activeTab === 'activities' && !activityDetail ? 'active' : ''}
+          <button 
+            className={`nav-btn ${activeTab === 'activities' && !activityDetail ? 'active' : ''}`}
             onClick={() => { setActiveTab('activities'); setActivityDetail(null); }}
           >
             活动列表
-          </Link>
-          <Link 
-            to="#" 
-            className={activeTab === 'winners' ? 'active' : ''}
+          </button>
+          <button 
+            className={`nav-btn ${activeTab === 'winners' ? 'active' : ''}`}
             onClick={() => { setActiveTab('winners'); setActivityDetail(null); }}
           >
             中奖记录
-          </Link>
-          <Link to="/">返回首页</Link>
+          </button>
+          <Link to="/" style={{ padding: '8px 16px', borderRadius: '8px', color: 'rgba(255,255,255,0.8)', textDecoration: 'none' }}>返回首页</Link>
         </nav>
       </div>
 
