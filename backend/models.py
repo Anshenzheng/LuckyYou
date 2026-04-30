@@ -144,9 +144,11 @@ class Prize:
         conn = get_connection()
         cursor = conn.cursor()
         cursor.execute('SELECT count FROM prizes WHERE id = ?', (prize_id,))
-        total = cursor.fetchone()['count'] if cursor.fetchone() else 0
+        row = cursor.fetchone()
+        total = row['count'] if row else 0
         cursor.execute('SELECT COUNT(*) as cnt FROM winners WHERE prize_id = ?', (prize_id,))
-        used = cursor.fetchone()['cnt']
+        used_row = cursor.fetchone()
+        used = used_row['cnt'] if used_row else 0
         conn.close()
         return total - used
     
